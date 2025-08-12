@@ -1,0 +1,35 @@
+
+{
+  "info": {"name":"Bank REST Collection"},
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"username\": \"admin\",\n  \"password\": \"demo\"\n}" },
+        "url": {"raw":"{{baseUrl}}/api/auth/login","host":["{{baseUrl}}"], "path":["api","auth","login"]}
+      }
+    },
+    {
+      "name": "Create Card",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key":"Content-Type","value":"application/json"},
+          {"key":"Authorization","value":"Bearer {{token}}"}
+        ],
+        "body": {"mode":"raw","raw":"{\n  \"numberEncrypted\": \"4111222233334444\",\n  \"owner\": \"Ivan Ivanov\",\n  \"expiry\": \"2026-12-31\",\n  \"balance\": 1000\n}" },
+        "url": {"raw":"{{baseUrl}}/api/cards","host":["{{baseUrl}}"], "path":["api","cards"]}
+      }
+    },
+    {
+      "name": "List Cards",
+      "request": {
+        "method": "GET",
+        "header": [{"key":"Authorization","value":"Bearer {{token}}"}],
+        "url": {"raw":"{{baseUrl}}/api/cards","host":["{{baseUrl}}"], "path":["api","cards"]}
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog 
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet id="1" author="assistant">
+        <createTable tableName="roles">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+        <createTable tableName="users">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="username" type="varchar(255)"/>
+            <column name="password" type="varchar(255)"/>
+        </createTable>
+        <createTable tableName="user_roles">
+            <column name="user_id" type="uuid"/>
+            <column name="role_id" type="uuid"/>
+        </createTable>
+        <createTable tableName="cards">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="number_encrypted" type="varchar(1024)"/>
+            <column name="owner" type="varchar(255)"/>
+            <column name="expiry" type="date"/>
+            <column name="status" type="varchar(20)"/>
+            <column name="balance" type="numeric(19,2)"/>
+            <column name="user_id" type="uuid"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="user_roles" baseColumnNames="role_id" referencedTableName="roles" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="user_roles" baseColumnNames="user_id" referencedTableName="users" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="cards" baseColumnNames="user_id" referencedTableName="users" referencedColumnNames="id"/>
+    </changeSet>
+
+    <changeSet id="2" author="assistant">
+        <insert tableName="roles">
+            <column name="id" valueComputed="gen_random_uuid()"/>
+            <column name="name" value="ADMIN"/>
+        </insert>
+        <insert tableName="roles">
+            <column name="id" valueComputed="gen_random_uuid()"/>
+            <column name="name" value="USER"/>
+        </insert>
+        <!-- initial users and sample cards will be inserted by data loader -->
+    </changeSet>
+</databaseChangeLog>

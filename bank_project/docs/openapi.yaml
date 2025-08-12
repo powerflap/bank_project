@@ -1,0 +1,118 @@
+openapi: 3.0.1
+info:
+  title: Bank Cards API
+  version: "1.1"
+paths:
+  /api/auth/login:
+    post:
+      summary: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRequest'
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /api/cards:
+    get:
+      summary: list cards for current user
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: size
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: paged cards
+          content:
+            application/json:
+              schema:
+                type: object
+    post:
+      summary: create card (supply plain number)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardRequest'
+      responses:
+        '200':
+          description: created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardResponse'
+  /api/cards/transfer:
+    post:
+      summary: transfer between own cards
+      parameters:
+        - in: query
+          name: from
+          schema:
+            type: string
+        - in: query
+          name: to
+          schema:
+            type: string
+        - in: query
+          name: amount
+          schema:
+            type: number
+      responses:
+        '200':
+          description: ok
+
+components:
+  schemas:
+    AuthRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+    CardRequest:
+      type: object
+      properties:
+        numberEncrypted:
+          type: string
+          description: plain card number in request body (will be encrypted)
+        owner:
+          type: string
+        expiry:
+          type: string
+          format: date
+        balance:
+          type: number
+    CardResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        maskedNumber:
+          type: string
+        owner:
+          type: string
+        expiry:
+          type: string
+          format: date
+        status:
+          type: string
+        balance:
+          type: number
